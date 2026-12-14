@@ -28,8 +28,10 @@ function seDeconnecter() {
       <div class="navbar-nav me-auto">
         <RouterLink class="nav-link" to="/">Accueil</RouterLink>
         <RouterLink v-if="user?.Role?.titre === 'admin'" class="nav-link" to="/roles">Rôles</RouterLink>
+        <RouterLink v-if="user?.Role?.titre === 'admin'" class="nav-link" to="/utilisateurs">Utilisateurs</RouterLink>
       </div>
       <div class="navbar-nav">
+        <RouterLink v-if="!user" class="nav-link" to="/inscription">Inscription</RouterLink>
         <RouterLink v-if="!user" class="nav-link" to="/connexion">Connexion</RouterLink>
         <template v-else>
           <span class="navbar-text me-3">Bonjour {{ user.prenom }}</span>
