@@ -21,12 +21,13 @@ function seDeconnecter() {
 }
 </script>
 
-<template>
+ <template>
   <header>
     <nav class="navbar navbar-expand navbar-dark bg-dark px-3">
       <RouterLink class="navbar-brand" to="/">Immobilier</RouterLink>
       <div class="navbar-nav me-auto">
         <RouterLink class="nav-link" to="/">Accueil</RouterLink>
+        <RouterLink v-if="user?.Role?.titre === 'admin'" class="nav-link" to="/roles">Rôles</RouterLink>
       </div>
       <div class="navbar-nav">
         <RouterLink v-if="!user" class="nav-link" to="/connexion">Connexion</RouterLink>
@@ -42,6 +43,7 @@ function seDeconnecter() {
     <RouterView />
   </main>
 </template>
+
 
 <style scoped>
 .router-link-exact-active {
