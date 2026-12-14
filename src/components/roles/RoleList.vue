@@ -1,5 +1,9 @@
 <template>
     <main>
+        <!-- Page reservee a l'admin -->
+        <div v-if="!estAdmin" class="alert alert-danger">Accès refusé : cette page est réservée à l'administrateur.</div>
+
+        <template v-else>
         <div class="d-flex justify-content-between align-items-center mb-3">
             <h1>Liste des rôles</h1>
             <button @click="router.push('/roles/ajouter')" class="btn btn-success">Ajouter un rôle</button>
@@ -27,6 +31,7 @@
                 </tr>
             </tbody>
         </table>
+        </template>
     </main>
 </template>
 
@@ -40,7 +45,14 @@ const roles = ref([])
 const erreur = ref('')
 const router = useRouter()
 
+//Verifier si l'utilisateur connecte est admin
+const connecte = JSON.parse(localStorage.getItem('user'))
+const estAdmin = connecte?.Role?.titre === 'admin'
+
 onBeforeMount(() => {
+    //Pas d'appel a l'API si ce n'est pas un admin
+    if (!estAdmin) return
+
     getAllRoles()
         .then((data) => {
             roles.value = data

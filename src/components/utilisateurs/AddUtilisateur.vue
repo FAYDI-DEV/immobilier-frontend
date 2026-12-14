@@ -73,7 +73,7 @@ function inscrire() {
             //Si un admin ajoute un utilisateur, on retourne a la liste
             const user = JSON.parse(localStorage.getItem('user'))
             if (user?.Role?.titre === 'admin') router.push('/utilisateurs')
-            else router.push('/connexion')
+            else router.push('/connexion?inscrit=1')
         })
         .catch((err) => {
             //Afficher le message de validation renvoye par l'API

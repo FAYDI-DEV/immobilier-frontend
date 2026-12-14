@@ -3,6 +3,8 @@
     <div class="col-md-5">
       <h1 class="mb-4">Connexion</h1>
 
+      <div v-if="route.query.inscrit === '1'" class="alert alert-success">Votre compte a été créé. Vous pouvez maintenant vous connecter.</div>
+
       <div v-if="erreur" class="alert alert-danger">{{ erreur }}</div>
 
       <form @submit.prevent="seConnecter">
@@ -22,11 +24,12 @@
 
 <script setup>
 import { ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import useUsers from '../services/UserServices'
 
 const { login } = useUsers()
 const router = useRouter()
+const route = useRoute()
 
 const email = ref('')
 const mdp = ref('')

@@ -1,5 +1,9 @@
 <template>
     <main>
+        <!-- Page reservee a l'admin -->
+        <div v-if="!estAdmin" class="alert alert-danger">Accès refusé : cette page est réservée à l'administrateur.</div>
+
+        <template v-else>
         <div class="d-flex justify-content-between align-items-center mb-3">
             <h1>Liste des utilisateurs</h1>
             <button @click="router.push('/inscription')" class="btn btn-success">Ajouter un utilisateur</button>
@@ -44,6 +48,7 @@
             <span>Page {{ page }} / {{ totalPages }}</span>
             <button @click="chargerPage(page + 1)" :disabled="page >= totalPages" class="btn btn-outline-secondary">Suivant</button>
         </div>
+        </template>
     </main>
 </template>
 
@@ -54,6 +59,10 @@ import useUsers from '../../services/UserServices'
 
 const { getAllUsers, deleteUser } = useUsers()
 const router = useRouter()
+
+//Verifier si l'utilisateur connecte est admin
+const connecte = JSON.parse(localStorage.getItem('user'))
+const estAdmin = connecte?.Role?.titre === 'admin'
 
 const utilisateurs = ref([])
 const page = ref(1)
@@ -77,6 +86,9 @@ function chargerPage(numero) {
 }
 
 onBeforeMount(() => {
+    //Pas d'appel a l'API si ce n'est pas un admin
+    if (!estAdmin) return
+
     chargerPage(1)
 })
 
