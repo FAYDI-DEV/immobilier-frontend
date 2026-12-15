@@ -27,6 +27,16 @@ function seDeconnecter() {
       <RouterLink class="navbar-brand" to="/">Immobilier</RouterLink>
       <div class="navbar-nav me-auto">
         <RouterLink class="nav-link" to="/">Accueil</RouterLink>
+        <RouterLink class="nav-link" to="/proprietes">Propriétés</RouterLink>
+        <RouterLink class="nav-link" to="/types">Types</RouterLink>
+        <!-- Client -->
+        <template v-if="user?.Role?.titre === 'client'">
+          <RouterLink class="nav-link" to="/favoris">Mes favoris</RouterLink>
+          <RouterLink class="nav-link" to="/mes-visites">Mes visites</RouterLink>
+        </template>
+        <!-- Agent et admin -->
+        <RouterLink v-if="user?.Role?.titre === 'agent' || user?.Role?.titre === 'admin'" class="nav-link" to="/visites">Visites</RouterLink>
+        <!-- Admin -->
         <RouterLink v-if="user?.Role?.titre === 'admin'" class="nav-link" to="/roles">Rôles</RouterLink>
         <RouterLink v-if="user?.Role?.titre === 'admin'" class="nav-link" to="/utilisateurs">Utilisateurs</RouterLink>
       </div>
