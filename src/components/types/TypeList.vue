@@ -48,6 +48,7 @@
 </template>
 
 <script setup>
+// Page des types de propriete - partie de Aimed
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import useTypes from '../../services/TypeServices'
