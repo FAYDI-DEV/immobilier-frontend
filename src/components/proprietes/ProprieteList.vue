@@ -1,6 +1,6 @@
 <template>
     <main>
-        <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
             <h1>Propriétés</h1>
             <button v-if="peutAjouter" @click="router.push('/proprietes/ajouter')" class="btn btn-success">Ajouter une propriété</button>
         </div>
@@ -11,10 +11,10 @@
 
         <!-- Une carte par propriete -->
         <div class="row g-3 mb-4">
-            <div v-for="p in proprietes" :key="p.id" class="col-md-4">
+            <div v-for="p in proprietes" :key="p.id" class="col-12 col-md-6 col-lg-4">
                 <div class="card h-100">
                     <img v-if="p.Photos?.length" :src="urlServeur + p.Photos[0].url" alt="photo"
-                        class="card-img-top object-fit-cover" style="height: 200px">
+                        class="card-img-top img-fluid object-fit-cover" style="height: 200px">
                     <div v-else class="bg-secondary-subtle d-flex align-items-center justify-content-center" style="height: 200px">
                         Pas de photo
                     </div>
@@ -32,7 +32,7 @@
         </div>
 
         <!-- Pagination -->
-        <div class="d-flex justify-content-center align-items-center gap-3">
+        <div class="d-flex flex-wrap justify-content-center align-items-center gap-3">
             <button @click="chargerPage(page - 1)" :disabled="page <= 1" class="btn btn-outline-secondary">Précédent</button>
             <span>Page {{ page }} / {{ totalPages }}</span>
             <button @click="chargerPage(page + 1)" :disabled="page >= totalPages" class="btn btn-outline-secondary">Suivant</button>
@@ -41,9 +41,10 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import useProprietes from '../../services/ProprieteServices'
+import { useAuthStore } from '../../stores/auth'
 
 const { getAllProprietes } = useProprietes()
 const router = useRouter()
@@ -56,9 +57,9 @@ const erreur = ref('')
 //Adresse du serveur sans "/api" pour afficher les images
 const urlServeur = import.meta.env.VITE_APP_API_URL.replace('/api', '')
 
-//Seuls l'agent et l'admin peuvent ajouter une propriete
-const connecte = JSON.parse(localStorage.getItem('user'))
-const peutAjouter = ['agent', 'admin'].includes(connecte?.Role?.titre)
+//Utilisateur connecte (store Pinia)
+const auth = useAuthStore()
+const peutAjouter = computed(() => auth.estAgent || auth.estAdmin)
 
 //Lire une page de proprietes
 function chargerPage(numero) {

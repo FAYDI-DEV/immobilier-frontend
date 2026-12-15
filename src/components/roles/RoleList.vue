@@ -1,36 +1,38 @@
 <template>
     <main>
         <!-- Page reservee a l'admin -->
-        <div v-if="!estAdmin" class="alert alert-danger">Accès refusé : cette page est réservée à l'administrateur.</div>
+        <div v-if="!auth.estAdmin" class="alert alert-danger">Accès refusé : cette page est réservée à l'administrateur.</div>
 
         <template v-else>
-        <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
             <h1>Liste des rôles</h1>
             <button @click="router.push('/roles/ajouter')" class="btn btn-success">Ajouter un rôle</button>
         </div>
 
         <div v-if="erreur" class="alert alert-danger">{{ erreur }}</div>
 
-        <table class="table table-striped">
-            <thead>
-                <tr>
-                    <th scope="col">Id</th>
-                    <th scope="col">Titre</th>
-                    <th scope="col">Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr v-for="role in roles" :key="role.id">
-                    <td>{{ role.id }}</td>
-                    <td>{{ role.titre }}</td>
-                    <td>
-                        <button @click="goToDetails(role.id)" class="btn btn-info btn-sm me-1">Voir</button>
-                        <button @click="goToUpdate(role.id)" class="btn btn-primary btn-sm me-1">Modifier</button>
-                        <button @click="removeRole(role.id)" class="btn btn-danger btn-sm">Supprimer</button>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th scope="col">Id</th>
+                        <th scope="col">Titre</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr v-for="role in roles" :key="role.id">
+                        <td>{{ role.id }}</td>
+                        <td>{{ role.titre }}</td>
+                        <td>
+                            <button @click="goToDetails(role.id)" class="btn btn-info btn-sm me-1">Voir</button>
+                            <button @click="goToUpdate(role.id)" class="btn btn-primary btn-sm me-1">Modifier</button>
+                            <button @click="removeRole(role.id)" class="btn btn-danger btn-sm">Supprimer</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
         </template>
     </main>
 </template>
@@ -39,19 +41,19 @@
 import { ref, onBeforeMount } from 'vue'
 import { useRouter } from 'vue-router'
 import useRoles from '../../services/RoleServices'
+import { useAuthStore } from '../../stores/auth'
 
 const { getAllRoles, deleteRole } = useRoles()
 const roles = ref([])
 const erreur = ref('')
 const router = useRouter()
 
-//Verifier si l'utilisateur connecte est admin
-const connecte = JSON.parse(localStorage.getItem('user'))
-const estAdmin = connecte?.Role?.titre === 'admin'
+//Utilisateur connecte (store Pinia)
+const auth = useAuthStore()
 
 onBeforeMount(() => {
     //Pas d'appel a l'API si ce n'est pas un admin
-    if (!estAdmin) return
+    if (!auth.estAdmin) return
 
     getAllRoles()
         .then((data) => {

@@ -3,7 +3,7 @@
         <h1 class="mb-3">Mes favoris</h1>
 
         <!-- Page reservee aux utilisateurs connectes -->
-        <div v-if="!connecte" class="alert alert-danger">Accès refusé : connectez-vous pour voir vos favoris.</div>
+        <div v-if="!auth.estConnecte" class="alert alert-danger">Accès refusé : connectez-vous pour voir vos favoris.</div>
 
         <template v-else>
         <div v-if="erreur" class="alert alert-danger">{{ erreur }}</div>
@@ -12,10 +12,10 @@
 
         <!-- Une carte par favori -->
         <div class="row g-3 mb-4">
-            <div v-for="f in favoris" :key="f.id" class="col-md-4">
+            <div v-for="f in favoris" :key="f.id" class="col-12 col-md-6 col-lg-4">
                 <div class="card h-100">
                     <img v-if="f.Propriete?.Photos?.length" :src="urlServeur + f.Propriete.Photos[0].url" alt="photo"
-                        class="card-img-top object-fit-cover" style="height: 200px">
+                        class="card-img-top img-fluid object-fit-cover" style="height: 200px">
                     <div class="card-body">
                         <h2 class="card-title h5">{{ f.Propriete?.titre }}</h2>
                         <p class="card-text mb-1">{{ f.Propriete?.ville }}</p>
@@ -30,7 +30,7 @@
         </div>
 
         <!-- Pagination -->
-        <div class="d-flex justify-content-center align-items-center gap-3">
+        <div class="d-flex flex-wrap justify-content-center align-items-center gap-3">
             <button @click="chargerPage(page - 1)" :disabled="page <= 1" class="btn btn-outline-secondary">Précédent</button>
             <span>Page {{ page }} / {{ totalPages }}</span>
             <button @click="chargerPage(page + 1)" :disabled="page >= totalPages" class="btn btn-outline-secondary">Suivant</button>
@@ -43,6 +43,7 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import useFavoris from '../../services/FavoriServices'
+import { useAuthStore } from '../../stores/auth'
 
 const { getMesFavoris, deleteFavori } = useFavoris()
 const router = useRouter()
@@ -55,8 +56,8 @@ const erreur = ref('')
 //Adresse du serveur sans "/api" pour afficher les images
 const urlServeur = import.meta.env.VITE_APP_API_URL.replace('/api', '')
 
-//Utilisateur connecte (null si personne)
-const connecte = JSON.parse(localStorage.getItem('user'))
+//Utilisateur connecte (store Pinia)
+const auth = useAuthStore()
 
 //Lire une page de favoris
 function chargerPage(numero) {
@@ -73,7 +74,7 @@ function chargerPage(numero) {
 
 onMounted(() => {
     //Pas d'appel a l'API si personne n'est connecte
-    if (!connecte) return
+    if (!auth.estConnecte) return
 
     chargerPage(1)
 })

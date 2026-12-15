@@ -1,61 +1,67 @@
- <script setup>
-import { ref, watch } from 'vue'
-import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
+<script setup>
+import { ref } from 'vue'
+import { RouterLink, RouterView, useRouter } from 'vue-router'
+import { useAuthStore } from './stores/auth'
 
-const route = useRoute()
 const router = useRouter()
-const user = ref(null)
+const auth = useAuthStore()
 
-//Relire l'utilisateur connecte a chaque changement de page
-function lireUtilisateur() {
-  const data = localStorage.getItem('user')
-  user.value = data ? JSON.parse(data) : null
-}
-watch(() => route.fullPath, lireUtilisateur, { immediate: true })
+//Menu ouvert ou ferme sur telephone (bouton hamburger)
+const menuOuvert = ref(false)
 
 function seDeconnecter() {
-  localStorage.removeItem('token')
-  localStorage.removeItem('user')
-  user.value = null
+  auth.logout()
   router.push('/connexion')
 }
 </script>
 
- <template>
+<template>
   <header>
-    <nav class="navbar navbar-expand navbar-dark bg-dark px-3">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-3">
       <RouterLink class="navbar-brand" to="/">Immobilier</RouterLink>
-      <div class="navbar-nav me-auto">
-        <RouterLink class="nav-link" to="/">Accueil</RouterLink>
-        <RouterLink class="nav-link" to="/proprietes">Propriétés</RouterLink>
-        <RouterLink class="nav-link" to="/types">Types</RouterLink>
-        <!-- Client -->
-        <template v-if="user?.Role?.titre === 'client'">
-          <RouterLink class="nav-link" to="/favoris">Mes favoris</RouterLink>
-          <RouterLink class="nav-link" to="/mes-visites">Mes visites</RouterLink>
-        </template>
-        <!-- Agent et admin -->
-        <RouterLink v-if="user?.Role?.titre === 'agent' || user?.Role?.titre === 'admin'" class="nav-link" to="/visites">Visites</RouterLink>
-        <!-- Admin -->
-        <RouterLink v-if="user?.Role?.titre === 'admin'" class="nav-link" to="/roles">Rôles</RouterLink>
-        <RouterLink v-if="user?.Role?.titre === 'admin'" class="nav-link" to="/utilisateurs">Utilisateurs</RouterLink>
-      </div>
-      <div class="navbar-nav">
-        <RouterLink v-if="!user" class="nav-link" to="/inscription">Inscription</RouterLink>
-        <RouterLink v-if="!user" class="nav-link" to="/connexion">Connexion</RouterLink>
-        <template v-else>
-          <span class="navbar-text me-3">Bonjour {{ user.prenom }}</span>
-          <button class="btn btn-outline-light btn-sm" @click="seDeconnecter">Déconnexion</button>
-        </template>
+
+      <!-- Bouton hamburger (petits ecrans) -->
+      <button class="navbar-toggler" type="button" @click="menuOuvert = !menuOuvert" aria-label="Menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- On referme le menu apres un clic -->
+      <div class="collapse navbar-collapse" :class="{ show: menuOuvert }" @click="menuOuvert = false">
+        <div class="navbar-nav me-auto">
+          <RouterLink class="nav-link" to="/">Accueil</RouterLink>
+          <RouterLink class="nav-link" to="/proprietes">Propriétés</RouterLink>
+          <RouterLink class="nav-link" to="/types">Types</RouterLink>
+          <!-- Client -->
+          <template v-if="auth.estClient">
+            <RouterLink class="nav-link" to="/favoris">Mes favoris</RouterLink>
+            <RouterLink class="nav-link" to="/mes-visites">Mes visites</RouterLink>
+          </template>
+          <!-- Agent et admin -->
+          <RouterLink v-if="auth.estAgent || auth.estAdmin" class="nav-link" to="/visites">Visites</RouterLink>
+          <!-- Admin -->
+          <template v-if="auth.estAdmin">
+            <RouterLink class="nav-link" to="/roles">Rôles</RouterLink>
+            <RouterLink class="nav-link" to="/utilisateurs">Utilisateurs</RouterLink>
+          </template>
+        </div>
+        <div class="navbar-nav">
+          <template v-if="!auth.estConnecte">
+            <RouterLink class="nav-link" to="/inscription">Inscription</RouterLink>
+            <RouterLink class="nav-link" to="/connexion">Connexion</RouterLink>
+          </template>
+          <template v-else>
+            <span class="navbar-text me-3">Bonjour {{ auth.user.prenom }}</span>
+            <button class="btn btn-outline-light btn-sm" @click="seDeconnecter">Déconnexion</button>
+          </template>
+        </div>
       </div>
     </nav>
   </header>
 
-  <main class="container mt-4">
+  <main class="container mt-4 mb-5">
     <RouterView />
   </main>
 </template>
-
 
 <style scoped>
 .router-link-exact-active {
