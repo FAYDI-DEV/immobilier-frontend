@@ -41,6 +41,7 @@
 </template>
 
 <script setup>
+// Affichage de la liste des proprietes
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import useProprietes from '../../services/ProprieteServices'
