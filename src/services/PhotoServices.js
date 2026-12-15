@@ -28,6 +28,17 @@ const usePhotos = () => {
         }
     }
 
+    //Modifier la legende d'une photo
+    const updatePhoto = async (id, legende) => {
+        try {
+            const result = await http.put(`/photos/${id}`, { legende })
+            return result.data.data
+        } catch (err) {
+            console.log("erreur de modification de la photo", err)
+            throw err
+        }
+    }
+
     //Supprimer une photo
     const deletePhoto = async (id) => {
         try {
@@ -42,6 +53,7 @@ const usePhotos = () => {
     return {
         getProprietePhotos,
         addPhoto,
+        updatePhoto,
         deletePhoto
     }
 }
