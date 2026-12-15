@@ -48,6 +48,7 @@
 </template>
 
 <script setup>
+// Affichage et gestion des types de propriete
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import useTypes from '../../services/TypeServices'
