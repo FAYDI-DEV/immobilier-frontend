@@ -41,6 +41,7 @@
 </template>
 
 <script setup>
+// Liste des proprietes - partie de Aimed
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import useProprietes from '../../services/ProprieteServices'
