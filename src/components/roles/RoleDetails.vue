@@ -4,7 +4,7 @@
 
         <div v-if="erreur" class="alert alert-danger">{{ erreur }}</div>
 
-        <div v-if="role" class="card mb-4 col-md-6">
+        <div v-if="role" class="card mb-4 col-12 col-md-8 col-lg-6">
             <div class="card-body">
                 <p class="card-text"><strong>Id :</strong> {{ role.id }}</p>
                 <p class="card-text"><strong>Titre :</strong> {{ role.titre }}</p>
@@ -13,24 +13,26 @@
 
         <h2 class="h4">Utilisateurs de ce rôle</h2>
         <p v-if="utilisateurs.length === 0">Aucun utilisateur pour ce rôle.</p>
-        <table v-else class="table table-striped">
-            <thead>
-                <tr>
-                    <th scope="col">Id</th>
-                    <th scope="col">Nom</th>
-                    <th scope="col">Prénom</th>
-                    <th scope="col">Email</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr v-for="user in utilisateurs" :key="user.id">
-                    <td>{{ user.id }}</td>
-                    <td>{{ user.nom }}</td>
-                    <td>{{ user.prenom }}</td>
-                    <td>{{ user.email }}</td>
-                </tr>
-            </tbody>
-        </table>
+        <div v-else class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th scope="col">Id</th>
+                        <th scope="col">Nom</th>
+                        <th scope="col">Prénom</th>
+                        <th scope="col">Email</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr v-for="user in utilisateurs" :key="user.id">
+                        <td>{{ user.id }}</td>
+                        <td>{{ user.nom }}</td>
+                        <td>{{ user.prenom }}</td>
+                        <td>{{ user.email }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
 
         <button @click="router.push(`/roles/${route.params.id}/edit`)" class="btn btn-primary me-2">Modifier</button>
         <button @click="router.push('/roles')" class="btn btn-secondary">Retour</button>

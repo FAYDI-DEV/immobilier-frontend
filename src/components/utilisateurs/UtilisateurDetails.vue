@@ -4,10 +4,10 @@
 
         <div v-if="erreur" class="alert alert-danger">{{ erreur }}</div>
 
-        <div v-if="user" class="card col-md-6 mb-3">
+        <div v-if="user" class="card col-12 col-md-8 col-lg-6 mb-3">
             <div class="card-body">
                 <img v-if="user.photo" :src="urlServeur + user.photo" alt="photo" width="120" height="120"
-                    class="rounded-circle object-fit-cover mb-3">
+                    class="rounded-circle img-fluid object-fit-cover mb-3">
                 <p class="card-text"><strong>Nom :</strong> {{ user.nom }}</p>
                 <p class="card-text"><strong>Prénom :</strong> {{ user.prenom }}</p>
                 <p class="card-text"><strong>Email :</strong> {{ user.email }}</p>

@@ -11,10 +11,10 @@
 
     <!-- Une carte par propriete -->
     <div class="row g-3 mb-4">
-      <div v-for="p in proprietes" :key="p.id" class="col-md-4">
+      <div v-for="p in proprietes" :key="p.id" class="col-12 col-md-6 col-lg-4">
         <div class="card h-100">
           <img v-if="p.Photos?.length" :src="urlServeur + p.Photos[0].url" alt="photo"
-            class="card-img-top object-fit-cover" style="height: 200px">
+            class="card-img-top img-fluid object-fit-cover" style="height: 200px">
           <div class="card-body">
             <h3 class="card-title h5">{{ p.titre }}</h3>
             <p class="card-text mb-1">{{ p.ville }}</p>
